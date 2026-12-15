@@ -1,6 +1,6 @@
 import { Linkedin, Mail } from 'lucide-react';
 import { Button, GlassCard, Heading, Text, contactCardClasses, sectionSpacingClasses } from '@/design-system';
-import { contactBody, PROFILE, SITE_COPY } from '@/lib/resume/data';
+import { PROFILE, SITE_COPY } from '@/lib/resume/data';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/design-system/utils/cn';
 
@@ -12,7 +12,7 @@ export function ContactSection() {
           {SITE_COPY.sections.contact.headline}
         </Heading>
         <Text variant="muted" className="mx-auto mb-6 max-w-md">
-          {contactBody(PROFILE.availability)}
+          {SITE_COPY.sections.contact.body}
         </Text>
         <div className="flex flex-wrap justify-center gap-3">
           <Button

@@ -1,10 +1,11 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   Activity,
-  ArrowRight,
+  Bot,
   Cloud,
   Cpu,
   Database,
+  Gauge,
   Layers,
   ShieldCheck,
   Terminal,
@@ -21,17 +22,15 @@ export interface Profile {
   title: string;
   location: string;
   email: string;
-  phone: string;
   github: string;
   linkedin: string;
   tagline: string;
-  availability: string;
   summary: string;
 }
 
 export interface Metric {
-  label: string;
-  value: string;
+  title: string;
+  description: string;
   icon: LucideIcon;
 }
 
@@ -54,6 +53,7 @@ export interface SkillGroup {
   group: string;
   icon: LucideIcon;
   items: string[];
+  note?: string;
 }
 
 export interface Education {
@@ -68,26 +68,41 @@ export const PROFILE: Profile = {
   title: 'Staff Full-Stack Engineer',
   location: 'Tampa, FL',
   email: 'nickjpanella@gmail.com',
-  phone: '',
   github: 'github.com/nicholasjpanella',
   linkedin: 'linkedin.com/in/nicholasjp',
   tagline: 'I follow features from a database trigger all the way up to the UI they power.',
-  availability: '',
   summary:
     'On the platform team at CoinFlip, I own cross-cutting systems — access control, audit tooling, design systems, and payment integrations across crypto wallet and ATM operations.',
 };
 
 export const METRICS_SECTION = {
-  title: 'Wallet backend impact',
-  description:
-    'Production metrics from the non-custodial wallet I own end-to-end at CoinFlip — onramp routing, balance pipeline, and key backup.',
+  title: 'Wallet backend highlights',
+  description: 'What I built and own in the non-custodial wallet at CoinFlip.',
 } as const;
 
 export const METRICS: Metric[] = [
-  { label: 'Monthly onramp volume', value: '—', icon: Zap },
-  { label: 'Purchase events / month', value: '—', icon: Activity },
-  { label: 'Volume growth since early 2025', value: '—', icon: ArrowRight },
-  { label: 'OTP-to-wallet completion rate', value: '—', icon: ShieldCheck },
+  {
+    title: 'Multi-vendor onramp routing',
+    description:
+      'Event-driven fan-out through Hookdeck, with HMAC verification on every event and idempotent handlers.',
+    icon: Zap,
+  },
+  {
+    title: 'Balance pipeline',
+    description: 'Locked, pending and available balances on Postgres materialized views.',
+    icon: Database,
+  },
+  {
+    title: 'Device and key backup',
+    description: 'Users restore on a new phone without the company ever touching their keys.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Real-time updates',
+    description:
+      'Socket.IO channels per user and per device push balance and order changes within seconds.',
+    icon: Activity,
+  },
 ];
 
 export const PROJECTS: Project[] = [
@@ -95,7 +110,7 @@ export const PROJECTS: Project[] = [
     title: 'Non-custodial wallet backend',
     stack: 'Node · TypeScript · Postgres · Fireblocks',
     blurb:
-      'Owned end-to-end. Multi-currency, country-scoped asset catalog.',
+      'Owned end-to-end. Multi-currency, country-scoped asset catalog on Fireblocks custody.',
     detail:
       'The onramp router fans multi-vendor purchase events through Hookdeck with HMAC-per-event verification, idempotent handlers, and at-least-once delivery. The address-balance pipeline splits locked, pending, and available across Postgres materialized views. The device and key-backup flow on the Fireblocks NCW SDK lets users restore on a new phone without us ever touching their keys.',
   },
@@ -185,6 +200,17 @@ export const SKILLS: SkillGroup[] = [
       'Twilio',
     ],
   },
+  {
+    group: 'Observability and on-call',
+    icon: Gauge,
+    items: ['Production monitoring', 'Alerting', 'Incident response'],
+  },
+  {
+    group: 'AI tooling',
+    icon: Bot,
+    items: ['Agentic AI coding tools'],
+    note: 'My daily driver for writing, reviewing and testing code.',
+  },
 ];
 
 export const EDUCATION: Education = {
@@ -207,17 +233,16 @@ export const SITE_COPY = {
     },
     contact: {
       headline: "Let's build something with real user impact",
-      bodySuffix: 'The fastest way to reach me is email.',
+      body: 'The fastest way to reach me is email.',
     },
   },
   hero: {
     askAi: 'Ask my AI anything',
-    downloadResume: 'Download résumé',
+    emailMe: 'Email me',
   },
   footer: 'Built with Next.js · Deployed on Vercel · AI-grounded in real experience',
   chat: {
     placeholder: 'Ask about his experience, stack, or projects…',
-    jobFitLabel: 'Match a job description',
     jobFitHelper:
       "Paste a job description and the assistant will map Nick's experience against it.",
     jobFitPlaceholder: 'Paste the job description here…',
@@ -232,17 +257,17 @@ export const STARTER_PROMPTS = [
   "What is Nick's strongest technical area?",
   'Tell me about the wallet backend',
   'Does Nick have Kubernetes experience?',
+  'What did Nick build at JPMorgan?',
+  'How does Nick approach design systems?',
 ] as const;
 
 export const ASSISTANT_GREETING =
-  "Hey — I'm Nick's AI. I'm grounded in his real resume, so ask me anything about his work, his stack, or the systems he's built.";
+  "Hey — I'm Nick's AI. Ask me anything about his work, his stack, or the systems he's built.";
+
+export const RESTRICTED_TOPIC_REPLY = "For anything beyond what's on this site, email Nick directly.";
 
 export const RATE_LIMIT_MESSAGE =
   "You've hit the message limit for now — email nickjpanella@gmail.com directly.";
 
 export const OUT_OF_SCOPE_TEMPLATE =
-  "I'm grounded only in Nick's professional background, so I don't have that detail. Try asking about the wallet backend, his design system, the identity and access stack, his infra experience — or reach out directly at nickjpanella@gmail.com.";
-
-export function contactBody(availability: string) {
-  return `${availability}. ${SITE_COPY.sections.contact.bodySuffix}`;
-}
+  "I'm grounded only in Nick's professional background, so I don't have that detail. Try asking about the wallet backend, his design system, the identity and access stack, or his infra experience — or reach out directly at nickjpanella@gmail.com.";

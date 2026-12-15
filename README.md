@@ -6,7 +6,7 @@ Public source for my personal portfolio and résumé site. The repo is open so r
 
 ## What it is
 
-A single-page portfolio with production metrics, project highlights, experience timeline, education, and an AI assistant grounded in verified résumé data. The assistant answers only from what’s on the site; it does not invent credentials.
+A single-page portfolio with wallet backend highlights, project highlights, experience timeline, education, and an AI assistant grounded in verified résumé data. The assistant answers only from what’s on the site; it does not invent credentials.
 
 - **LLM discovery** — [llms.txt](https://nicholasjpanella.com/llms.txt) for crawlers and agents
 

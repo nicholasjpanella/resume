@@ -12,13 +12,13 @@ export function serializeResumeData() {
   return JSON.stringify(
     {
       profile: PROFILE,
-      metrics: {
+      highlights: {
         context: METRICS_SECTION.description,
-        items: METRICS.map(({ label, value }) => ({ label, value })),
+        items: METRICS.map(({ title, description }) => ({ title, description })),
       },
       projects: PROJECTS,
       timeline: TIMELINE,
-      skills: SKILLS.map(({ group, items }) => ({ group, items })),
+      skills: SKILLS.map(({ group, items, note }) => ({ group, items, note })),
       education: EDUCATION,
     },
     null,

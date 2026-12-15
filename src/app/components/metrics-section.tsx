@@ -20,10 +20,10 @@ export function MetricsSection() {
       <div className={gridMetricsClasses()}>
         {METRICS.map((metric, index) => (
           <MetricCard
-            key={metric.label}
+            key={metric.title}
             icon={metric.icon}
-            value={metric.value}
-            label={metric.label}
+            title={metric.title}
+            description={metric.description}
             index={index}
           />
         ))}

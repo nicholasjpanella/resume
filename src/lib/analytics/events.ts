@@ -3,7 +3,6 @@ export type AnalyticsEvent =
   | 'chat_starter_clicked'
   | 'job_fit_submit'
   | 'project_ask_ai'
-  | 'resume_download'
   | 'contact_email_click'
   | 'contact_linkedin_click'
   | 'nav_github_click'

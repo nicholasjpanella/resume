@@ -21,7 +21,6 @@ export interface ChatMessage {
 
 export interface ChatPanelCopy {
   placeholder: string;
-  jobFitLabel: string;
   jobFitHelper: string;
   jobFitPlaceholder: string;
   analyzeFit: string;
@@ -121,7 +120,6 @@ export function ChatPanel({
                 {starter}
               </Chip>
             ))}
-            <Chip onClick={() => onModeChange('job-fit')}>{copy.jobFitLabel}</Chip>
           </div>
           <ChatInputBar
             value={input}

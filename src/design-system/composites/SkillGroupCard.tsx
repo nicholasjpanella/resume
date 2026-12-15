@@ -5,16 +5,18 @@ import type { LucideIcon } from 'lucide-react';
 import { GlassCard } from '../primitives/GlassCard';
 import { Chip } from '../primitives/Chip';
 import { Heading } from '../primitives/Heading';
+import { Text } from '../primitives/Text';
 import { sectionIconClasses } from '../utils/variants';
 
 interface SkillGroupCardProps {
   icon: LucideIcon;
   group: string;
   items: string[];
+  note?: string;
   index?: number;
 }
 
-export function SkillGroupCard({ icon: Icon, group, items, index = 0 }: SkillGroupCardProps) {
+export function SkillGroupCard({ icon: Icon, group, items, note, index = 0 }: SkillGroupCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
@@ -36,6 +38,11 @@ export function SkillGroupCard({ icon: Icon, group, items, index = 0 }: SkillGro
             </Chip>
           ))}
         </div>
+        {note && (
+          <Text variant="muted" className="mt-3 text-sm">
+            {note}
+          </Text>
+        )}
       </GlassCard>
     </motion.div>
   );

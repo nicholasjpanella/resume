@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { PROFILE } from '@/lib/resume/data';
+import { SITE_URL } from '@/lib/site-url';
 
 export const runtime = 'edge';
 
@@ -32,31 +33,13 @@ export default function OpenGraphImage() {
             fontFamily: 'monospace',
           }}
         >
-          <span>~/</span>
-          <span>nicholas.panella</span>
+          <span>{new URL(SITE_URL).host}</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignSelf: 'flex-start',
-              padding: '8px 16px',
-              borderRadius: '999px',
-              border: '1px solid rgba(34, 211, 238, 0.35)',
-              background: 'rgba(34, 211, 238, 0.12)',
-              color: '#67e8f9',
-              fontSize: '20px',
-            }}
-          >
-            {PROFILE.availability}
-          </div>
           <div style={{ fontSize: '72px', fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.03em' }}>
             {PROFILE.name}
           </div>
           <div style={{ fontSize: '36px', color: '#94a3b8' }}>{PROFILE.title}</div>
-          <div style={{ fontSize: '28px', color: '#cbd5e1', maxWidth: '900px', lineHeight: 1.4 }}>
-            {PROFILE.tagline}
-          </div>
         </div>
       </div>
     ),

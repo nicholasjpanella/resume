@@ -124,7 +124,7 @@ export function sectionSpacingClasses() {
 }
 
 export function gridMetricsClasses() {
-  return cn('grid grid-cols-2 gap-3 sm:grid-cols-4');
+  return cn('grid gap-3 sm:grid-cols-2 lg:grid-cols-4');
 }
 
 export function gridProjectsClasses() {

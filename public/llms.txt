@@ -9,11 +9,12 @@
 - [LinkedIn](https://linkedin.com/in/nicholasjp)
 
 ## Highlights
+- Owns the CoinFlip non-custodial wallet backend end-to-end: multi-vendor onramp routing, balance pipeline, device and key backup, real-time updates
 - Tech lead: wallet, ATM operations, and rewards services at CoinFlip
 - Co-architected JPMorgan CRM platform — PWM Wealth Tech Award 2022
 
 ## About
-Nicholas Panella is a Staff Full-Stack Engineer based in Tampa, FL. The site includes production metrics, project highlights, experience timeline, education, and an AI assistant grounded in verified professional background — it does not invent credentials.
+Nicholas Panella is a Staff Full-Stack Engineer based in Tampa, FL. The site includes wallet backend highlights, project highlights, experience timeline, education, and an AI assistant grounded in verified professional background — it does not invent credentials.
 
 ## Education
 - Bloomsburg University of Pennsylvania, B.S.B.A. in Information and Technology Management, Dec 2016

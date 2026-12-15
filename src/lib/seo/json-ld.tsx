@@ -1,5 +1,5 @@
 import { EDUCATION, PROFILE, SKILLS, TIMELINE } from '@/lib/resume/data';
-import { profileUrl, SITE_NAME, SITE_URL } from '@/lib/site';
+import { profileUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
 function buildJsonLd() {
   const currentRole = TIMELINE[0];
@@ -13,7 +13,7 @@ function buildJsonLd() {
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
         name: SITE_NAME,
-        description: `${PROFILE.tagline} ${PROFILE.availability}.`,
+        description: SITE_DESCRIPTION,
         inLanguage: 'en-US',
       },
       {

@@ -18,6 +18,7 @@ export function SkillsSection() {
             icon={skill.icon}
             group={skill.group}
             items={skill.items}
+            note={skill.note}
             index={index}
           />
         ))}
