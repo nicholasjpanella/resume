@@ -1,8 +1,7 @@
-import { EDUCATION, PROFILE, SKILLS, TIMELINE } from '@/lib/resume/data';
+import { EDUCATION, PROFILE, SKILLS } from '@/lib/resume/data';
 import { profileUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
 function buildJsonLd() {
-  const currentRole = TIMELINE[0];
   const knowsAbout = SKILLS.flatMap((group) => group.items);
 
   return {
@@ -22,6 +21,7 @@ function buildJsonLd() {
         name: PROFILE.name,
         jobTitle: PROFILE.title,
         url: SITE_URL,
+        image: `${SITE_URL}/profile.jpg`,
         email: PROFILE.email,
         address: {
           '@type': 'PostalAddress',
@@ -32,7 +32,7 @@ function buildJsonLd() {
         sameAs: [profileUrl(PROFILE.github), profileUrl(PROFILE.linkedin)],
         worksFor: {
           '@type': 'Organization',
-          name: currentRole.company,
+          name: 'CoinFlip',
         },
         alumniOf: {
           '@type': 'CollegeOrUniversity',

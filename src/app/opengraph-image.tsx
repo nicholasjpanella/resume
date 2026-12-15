@@ -2,10 +2,9 @@ import { ImageResponse } from 'next/og';
 import { PROFILE } from '@/lib/resume/data';
 import { SITE_URL } from '@/lib/site-url';
 
-export const runtime = 'edge';
-
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
+export const alt = `${PROFILE.name}, ${PROFILE.title}`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(

@@ -1,25 +1,27 @@
-# https://nicholasjpanella.com/llms.txt
-> Staff full-stack engineer — wallet backend, platform IAM, design systems.
+# Nicholas Panella
 
-## Primary
-- [Homepage](https://nicholasjpanella.com/)
+> Staff full-stack engineer at CoinFlip in Tampa, FL. Works on the wallet backend, identity and access, and design systems.
+
+## Pages
+
+- [Homepage](https://nicholasjpanella.com/): experience, projects, skills, education, and a chat that answers questions about his work
 
 ## Profiles
+
 - [GitHub](https://github.com/nicholasjpanella)
 - [LinkedIn](https://linkedin.com/in/nicholasjp)
 
 ## Highlights
-- Owns the CoinFlip non-custodial wallet backend end-to-end: multi-vendor onramp routing, balance pipeline, device and key backup, real-time updates
-- Tech lead: wallet, ATM operations, and rewards services at CoinFlip
-- Co-architected JPMorgan CRM platform — PWM Wealth Tech Award 2022
 
-## About
-Nicholas Panella is a Staff Full-Stack Engineer based in Tampa, FL. The site includes wallet backend highlights, project highlights, experience timeline, education, and an AI assistant grounded in verified professional background — it does not invent credentials.
+- Owns the non-custodial wallet backend at CoinFlip: multi-vendor onramp routing, the balance pipeline, device and key backup, and real-time updates
+- Tech lead for the wallet, ATM operations and rewards services at CoinFlip
+- Co-architected the JPMorgan CRM platform that won the PWM Wealth Tech Award 2022
 
 ## Education
-- Bloomsburg University of Pennsylvania, B.S.B.A. in Information and Technology Management, Dec 2016
 
-## Policies
-- Allow: citation with a link back to https://nicholasjpanella.com
-- Contact: nickjpanella@gmail.com
-- AI assistant answers only from verified resume data on this site
+- B.S.B.A. in Information and Technology Management, Bloomsburg University of Pennsylvania, Dec 2016
+
+## Contact
+
+- nickjpanella@gmail.com
+- The chat answers only from the résumé data on this site. When citing the site, please link to https://nicholasjpanella.com.

@@ -6,7 +6,6 @@ import '@/design-system/index.css';
 import { PROFILE } from '@/lib/resume/data';
 import {
   SITE_DESCRIPTION,
-  SITE_KEYWORDS,
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
@@ -29,7 +28,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: SITE_KEYWORDS,
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
   applicationName: SITE_NAME,
