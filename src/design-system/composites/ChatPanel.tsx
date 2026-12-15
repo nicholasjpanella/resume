@@ -2,16 +2,12 @@
 
 import { Bot } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { Button } from '../primitives/Button';
 import { Chip } from '../primitives/Chip';
 import { Text } from '../primitives/Text';
-import { Textarea } from '../primitives/Textarea';
 import { ChatBubble } from './ChatBubble';
 import { ChatMarkdown } from './ChatMarkdown';
 import { ChatInputBar, ChatInputContainer } from './ChatInput';
 import { avatarVariants } from '../utils/variants';
-
-export type ChatMode = 'chat' | 'job-fit';
 
 export interface ChatMessage {
   id: string;
@@ -19,46 +15,28 @@ export interface ChatMessage {
   text: string;
 }
 
-export interface ChatPanelCopy {
-  placeholder: string;
-  jobFitHelper: string;
-  jobFitPlaceholder: string;
-  analyzeFit: string;
-  backToChat: string;
-}
-
 interface ChatPanelProps {
   messages: ChatMessage[];
   starters: string[];
   input: string;
-  mode: ChatMode;
-  jobDescription: string;
   isStreaming: boolean;
   rateLimitMessage?: string;
-  copy: ChatPanelCopy;
+  placeholder: string;
   onInputChange: (value: string) => void;
-  onJobDescriptionChange: (value: string) => void;
-  onModeChange: (mode: ChatMode) => void;
   onSubmit: () => void;
   onStarterClick: (prompt: string) => void;
-  onJobFitSubmit: () => void;
 }
 
 export function ChatPanel({
   messages,
   starters,
   input,
-  mode,
-  jobDescription,
   isStreaming,
   rateLimitMessage,
-  copy,
+  placeholder,
   onInputChange,
-  onJobDescriptionChange,
-  onModeChange,
   onSubmit,
   onStarterClick,
-  onJobFitSubmit,
 }: ChatPanelProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -112,51 +90,20 @@ export function ChatPanel({
         )}
       </div>
 
-      {mode === 'chat' ? (
-        <>
-          <div className="flex flex-wrap gap-2 px-5 pb-3">
-            {starters.map((starter) => (
-              <Chip key={starter} onClick={() => onStarterClick(starter)}>
-                {starter}
-              </Chip>
-            ))}
-          </div>
-          <ChatInputBar
-            value={input}
-            onChange={onInputChange}
-            onSubmit={onSubmit}
-            placeholder={copy.placeholder}
-            disabled={isStreaming}
-          />
-        </>
-      ) : (
-        <div className="space-y-3 border-t border-white/10 bg-black/20 p-4">
-          <Text variant="muted">{copy.jobFitHelper}</Text>
-          <Textarea
-            value={jobDescription}
-            onChange={(e) => onJobDescriptionChange(e.target.value)}
-            placeholder={copy.jobFitPlaceholder}
-            aria-label="Job description"
-          />
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="primary"
-              className="h-auto px-4 py-2 text-sm"
-              onClick={onJobFitSubmit}
-              disabled={!jobDescription.trim() || isStreaming}
-            >
-              {copy.analyzeFit}
-            </Button>
-            <Button
-              variant="ghost"
-              className="h-auto px-4 py-2 text-sm"
-              onClick={() => onModeChange('chat')}
-            >
-              {copy.backToChat}
-            </Button>
-          </div>
-        </div>
-      )}
+      <div className="flex flex-wrap gap-2 px-5 pb-3">
+        {starters.map((starter) => (
+          <Chip key={starter} onClick={() => onStarterClick(starter)}>
+            {starter}
+          </Chip>
+        ))}
+      </div>
+      <ChatInputBar
+        value={input}
+        onChange={onInputChange}
+        onSubmit={onSubmit}
+        placeholder={placeholder}
+        disabled={isStreaming}
+      />
     </ChatInputContainer>
   );
 }

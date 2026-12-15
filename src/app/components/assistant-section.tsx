@@ -1,8 +1,8 @@
 'use client';
 
-import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useState } from 'react';
 import { useChat } from '@ai-sdk/react';
-import type { UIMessage } from 'ai';
+import { DefaultChatTransport, type UIMessage } from 'ai';
 import { Sparkles } from 'lucide-react';
 import {
   ASSISTANT_GREETING,
@@ -11,42 +11,30 @@ import {
   STARTER_PROMPTS,
 } from '@/lib/resume/data';
 import { ChatPanel, SectionHeader, Text, type ChatMessage } from '@/design-system';
-import { createChatTransport } from './chat-transport';
 import { trackEvent } from '@/lib/analytics';
-import { ChatRateLimitError } from '@/lib/errors';
-import type { ChatMode } from '@/app/schemas';
 
 export interface AssistantSectionHandle {
   ask: (text: string) => void;
 }
 
-function getTextFromParts(message: { parts: Array<{ type: string; text?: string }> }) {
+const transport = new DefaultChatTransport({
+  api: '/api/chat',
+  // 20 = MAX_MESSAGES in app/schemas.ts; importing it would ship zod to the browser.
+  prepareSendMessagesRequest: ({ messages }) => ({
+    body: { messages: messages.slice(-20) },
+  }),
+});
+
+function getTextFromParts(message: UIMessage) {
   return message.parts
-    .filter(
-      (part): part is { type: 'text'; text: string } =>
-        part.type === 'text' && typeof part.text === 'string',
-    )
-    .map((part) => part.text)
+    .map((part) => (part.type === 'text' ? part.text : ''))
     .join('');
 }
 
 export const AssistantSection = forwardRef<AssistantSectionHandle>(
   function AssistantSection(_, ref) {
     const [input, setInput] = useState('');
-    const [mode, setMode] = useState<ChatMode>('chat');
-    const [jobDescription, setJobDescription] = useState('');
-    const [rateLimitMessage, setRateLimitMessage] = useState<string | undefined>();
-    const [chatError, setChatError] = useState<string | undefined>();
-    const modeRef = useRef(mode);
-    const jobDescriptionRef = useRef(jobDescription);
-
-    modeRef.current = mode;
-    jobDescriptionRef.current = jobDescription;
-
-    const transport = useMemo(
-      () => createChatTransport(() => modeRef.current, () => jobDescriptionRef.current),
-      [],
-    );
+    const [errorMessage, setErrorMessage] = useState<string | undefined>();
 
     const { messages, sendMessage, status } = useChat<UIMessage>({
       messages: [
@@ -58,12 +46,13 @@ export const AssistantSection = forwardRef<AssistantSectionHandle>(
       ],
       transport,
       onError: (error) => {
-        if (error instanceof ChatRateLimitError) {
-          setRateLimitMessage(RATE_LIMIT_MESSAGE);
+        // The route answers 429 with the body "rate_limited", which the transport uses as the message.
+        if (error.message === 'rate_limited') {
+          setErrorMessage(RATE_LIMIT_MESSAGE);
           trackEvent('chat_rate_limited');
           return;
         }
-        setChatError(SITE_COPY.chat.genericError);
+        setErrorMessage(SITE_COPY.chat.genericError);
         trackEvent('chat_error');
       },
     });
@@ -74,26 +63,20 @@ export const AssistantSection = forwardRef<AssistantSectionHandle>(
       text: getTextFromParts(message),
     }));
 
-    const send = (
-      text: string,
-      analyticsEvent?: 'chat_message_sent' | 'chat_starter_clicked' | 'job_fit_submit',
-    ) => {
-      const trimmed = text.trim();
-      if (!trimmed || status === 'streaming' || status === 'submitted') return;
+    const isStreaming = status === 'streaming' || status === 'submitted';
 
-      setRateLimitMessage(undefined);
-      setChatError(undefined);
-      if (analyticsEvent) trackEvent(analyticsEvent);
+    const send = (text: string, analyticsEvent: 'chat_message_sent' | 'chat_starter_clicked') => {
+      const trimmed = text.trim();
+      if (!trimmed || isStreaming) return;
+
+      setErrorMessage(undefined);
+      trackEvent(analyticsEvent);
       sendMessage({ text: trimmed });
       setInput('');
     };
 
     useImperativeHandle(ref, () => ({
-      ask: (text: string) => {
-        modeRef.current = 'chat';
-        setMode('chat');
-        send(text, 'chat_message_sent');
-      },
+      ask: (text: string) => send(text, 'chat_message_sent'),
     }));
 
     return (
@@ -106,25 +89,12 @@ export const AssistantSection = forwardRef<AssistantSectionHandle>(
           messages={uiMessages}
           starters={[...STARTER_PROMPTS]}
           input={input}
-          mode={mode}
-          jobDescription={jobDescription}
-          isStreaming={status === 'streaming' || status === 'submitted'}
-          rateLimitMessage={rateLimitMessage ?? chatError}
-          copy={SITE_COPY.chat}
+          isStreaming={isStreaming}
+          rateLimitMessage={errorMessage}
+          placeholder={SITE_COPY.chat.placeholder}
           onInputChange={setInput}
-          onJobDescriptionChange={setJobDescription}
-          onModeChange={(nextMode) => {
-            setMode(nextMode);
-            trackEvent('chat_mode_changed', { mode: nextMode });
-          }}
           onSubmit={() => send(input, 'chat_message_sent')}
           onStarterClick={(prompt) => send(prompt, 'chat_starter_clicked')}
-          onJobFitSubmit={() => {
-            if (!jobDescription.trim()) return;
-            modeRef.current = 'job-fit';
-            setMode('job-fit');
-            send(jobDescription, 'job_fit_submit');
-          }}
         />
       </section>
     );

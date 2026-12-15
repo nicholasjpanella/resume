@@ -17,7 +17,6 @@ type ButtonAsButton = SharedProps &
 type ButtonAsLink = SharedProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
     href: string;
-    download?: boolean;
   };
 
 type ButtonProps = ButtonAsButton | ButtonAsLink;
@@ -27,13 +26,12 @@ export function Button(props: ButtonProps) {
   const classes = cn(buttonVariants[variant], className);
 
   if (href) {
-    const { download, onClick, target, rel, 'aria-label': ariaLabel } = props as ButtonAsLink;
+    const { onClick, target, rel, 'aria-label': ariaLabel } = props as ButtonAsLink;
 
-    if (download || href.startsWith('http') || href.startsWith('mailto:')) {
+    if (href.startsWith('http') || href.startsWith('mailto:')) {
       return (
         <a
           href={href}
-          download={download}
           className={classes}
           onClick={onClick}
           target={target}

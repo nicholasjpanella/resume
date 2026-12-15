@@ -5,9 +5,7 @@ const glassBase = 'backdrop-blur-xl bg-white/5 border border-white/10 rounded-2x
 
 export const glass = {
   surface: glassBase,
-  elevated: cn(glassBase, 'shadow-lg shadow-black/20'),
   interactive: cn(glassBase, 'transition-colors hover:bg-white/[0.07]'),
-  inset: 'rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl',
 } as const;
 
 export type GlassElevation = keyof typeof glass;
@@ -17,18 +15,10 @@ export const buttonVariants = {
     'inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-blue-500 px-5 py-3 font-medium text-white shadow-lg shadow-cyan-500/20 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
   ghost:
     'inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-medium text-slate-100 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
-  icon: 'inline-flex items-center justify-center rounded-xl text-slate-400 transition-colors hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
   send: 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-r from-cyan-500 to-blue-500 text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;
-
-export const badgeVariants = {
-  status:
-    'inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300',
-} as const;
-
-export type BadgeVariant = keyof typeof badgeVariants;
 
 export const chipVariants = {
   interactive:
@@ -42,7 +32,6 @@ export type ChipVariant = keyof typeof chipVariants;
 export const textVariants = {
   body: 'text-sm leading-relaxed text-slate-300',
   muted: 'text-sm leading-relaxed text-slate-400',
-  label: 'text-xs text-slate-400',
   mono: 'font-mono text-xs text-cyan-300/80',
   gradient:
     'bg-linear-to-r from-cyan-300 to-violet-300 bg-clip-text font-semibold text-transparent',
@@ -61,8 +50,6 @@ export type HeadingLevel = keyof typeof headingVariants;
 export const inputVariants = {
   default:
     'w-full bg-transparent px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus-visible:ring-0',
-  textarea:
-    'w-full resize-y rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500 backdrop-blur-xl focus-visible:ring-2 focus-visible:ring-cyan-400',
 } as const;
 
 export const chatBubbleVariants = {
@@ -102,12 +89,6 @@ export const contactCardClasses =
 export const sectionIconClasses = 'text-cyan-400';
 
 export const accentTextClasses = 'text-cyan-400 hover:text-cyan-300';
-
-export const motionVariants = {
-  fadeUp:
-    'motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-reduce:animate-none',
-  pulse: 'motion-safe:animate-pulse motion-reduce:animate-none',
-} as const;
 
 export function pageShellClasses() {
   return cn(

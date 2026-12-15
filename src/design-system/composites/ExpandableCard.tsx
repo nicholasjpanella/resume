@@ -37,22 +37,19 @@ export function ExpandableCard({
       viewport={{ once: true }}
       transition={{ delay: index * 0.06 }}
     >
-      <GlassCard
-        elevation="interactive"
-        className="group h-full cursor-pointer p-5"
-        onClick={() => setOpen((v) => !v)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setOpen((v) => !v);
-          }
-        }}
-        role="button"
-        tabIndex={0}
-        aria-expanded={open}
-      >
+      <GlassCard elevation="interactive" className="relative h-full p-5">
         <div className="flex items-start justify-between gap-2">
-          <Heading level="h3">{title}</Heading>
+          <Heading level="h3">
+            {/* The ::after overlay makes the whole card clickable while keeping one real button. */}
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-cyan-400"
+            >
+              {title}
+            </button>
+          </Heading>
           <ChevronRight
             size={18}
             className={cn(
@@ -81,12 +78,9 @@ export function ExpandableCard({
         {onAskAI && (
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onAskAI();
-            }}
+            onClick={onAskAI}
             className={cn(
-              'mt-4 inline-flex items-center gap-1 text-xs transition-colors',
+              'relative z-10 mt-4 inline-flex items-center gap-1 text-xs transition-colors',
               accentTextClasses,
             )}
           >
