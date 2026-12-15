@@ -8,7 +8,7 @@ import {
   type UIMessageChunk,
 } from 'ai';
 import { headers } from 'next/headers';
-import { getMaxTokens, getModel } from '@/lib/ai/provider';
+import { getModel, MAX_OUTPUT_TOKENS } from '@/lib/ai/provider';
 import { trackServerEvent } from '@/lib/analytics-server';
 import { buildSystemPrompt } from '@/lib/resume/prompt';
 import { checkChatRateLimit } from '@/lib/rate-limit';
@@ -95,7 +95,7 @@ export async function chatAction(rawInput: ChatInput): Promise<ChatActionResult>
           model: getModel(),
           system: buildSystemPrompt(input.mode),
           messages: await convertToModelMessages(messages),
-          maxOutputTokens: getMaxTokens(),
+          maxOutputTokens: MAX_OUTPUT_TOKENS,
         });
         writer.merge(result.toUIMessageStream());
       },
