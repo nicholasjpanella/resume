@@ -9,8 +9,8 @@ import { SITE_COPY, SKILLS } from '@/lib/resume/data';
 
 export function SkillsSection() {
   return (
-    <section className={sectionSpacingClasses()}>
-      <SectionHeader icon={Terminal} title={SITE_COPY.sections.skills} className="mb-6" />
+    <section id="stack" className={sectionSpacingClasses()}>
+      <SectionHeader icon={Terminal} title={SITE_COPY.sections.skills} />
       <div className={gridSkillsClasses()}>
         {SKILLS.map((skill, index) => (
           <SkillGroupCard

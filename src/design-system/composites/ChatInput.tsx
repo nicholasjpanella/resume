@@ -1,10 +1,9 @@
 'use client';
 
-import { Send } from 'lucide-react';
-import { FormEvent } from 'react';
+import { ArrowUp } from 'lucide-react';
+import { FormEvent, type Ref } from 'react';
 import { Button } from '../primitives/Button';
 import { Input } from '../primitives/Input';
-import { GlassCard } from '../primitives/GlassCard';
 import { chatInputBarClasses } from '../utils/variants';
 
 interface ChatInputProps {
@@ -13,6 +12,7 @@ interface ChatInputProps {
   onSubmit: () => void;
   placeholder?: string;
   disabled?: boolean;
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 export function ChatInputBar({
@@ -21,6 +21,7 @@ export function ChatInputBar({
   onSubmit,
   placeholder = 'Ask a question…',
   disabled = false,
+  inputRef,
 }: ChatInputProps) {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -30,19 +31,15 @@ export function ChatInputBar({
   return (
     <form onSubmit={handleSubmit} className={chatInputBarClasses}>
       <Input
+        ref={inputRef}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        disabled={disabled}
         aria-label="Chat message"
       />
       <Button variant="send" type="submit" disabled={disabled || !value.trim()} aria-label="Send message">
-        <Send size={16} />
+        <ArrowUp size={18} strokeWidth={2.4} />
       </Button>
     </form>
   );
-}
-
-export function ChatInputContainer({ children }: { children: React.ReactNode }) {
-  return <GlassCard className="overflow-hidden">{children}</GlassCard>;
 }

@@ -6,7 +6,7 @@ import { GlassCard } from '../primitives/GlassCard';
 import { Chip } from '../primitives/Chip';
 import { Heading } from '../primitives/Heading';
 import { Text } from '../primitives/Text';
-import { sectionIconClasses } from '../utils/variants';
+import { revealTransition, sectionIconClasses } from '../utils/variants';
 
 interface SkillGroupCardProps {
   icon: LucideIcon;
@@ -19,10 +19,10 @@ interface SkillGroupCardProps {
 export function SkillGroupCard({ icon: Icon, group, items, note, index = 0 }: SkillGroupCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 15 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
+      transition={{ ...revealTransition, delay: index * 0.05 }}
     >
       <GlassCard className="h-full p-5">
         <div className="mb-3 flex items-center gap-2">

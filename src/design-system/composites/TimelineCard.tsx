@@ -5,6 +5,7 @@ import { ChevronRight } from 'lucide-react';
 import { GlassCard } from '../primitives/GlassCard';
 import { Heading } from '../primitives/Heading';
 import { Text } from '../primitives/Text';
+import { revealTransition } from '../utils/variants';
 
 interface TimelineCardProps {
   company: string;
@@ -25,10 +26,10 @@ export function TimelineCard({
 }: TimelineCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -15 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      initial={{ x: -15 }}
+      whileInView={{ x: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
+      transition={{ ...revealTransition, delay: index * 0.1 }}
     >
       <GlassCard className="p-6">
         <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
@@ -36,7 +37,7 @@ export function TimelineCard({
           <Text variant="mono">{period}</Text>
         </div>
         <Text variant="body" className="mb-4">
-          {role} · <span className="text-slate-500">{location}</span>
+          {role} · <span className="text-slate-400">{location}</span>
         </Text>
         <ul className="space-y-2">
           {points.map((pt) => (

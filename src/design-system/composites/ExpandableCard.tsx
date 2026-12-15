@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { GlassCard } from '../primitives/GlassCard';
 import { Heading } from '../primitives/Heading';
 import { Text } from '../primitives/Text';
-import { accentTextClasses } from '../utils/variants';
+import { accentTextClasses, revealTransition } from '../utils/variants';
 import { cn } from '../utils/cn';
 
 interface ExpandableCardProps {
@@ -32,12 +32,12 @@ export function ExpandableCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 15 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.06 }}
+      transition={{ ...revealTransition, delay: index * 0.06 }}
     >
-      <GlassCard elevation="interactive" className="relative h-full p-5">
+      <GlassCard elevation="interactive" className="relative h-full p-6">
         <div className="flex items-start justify-between gap-2">
           <Heading level="h3">
             {/* The ::after overlay makes the whole card clickable while keeping one real button. */}
@@ -45,7 +45,7 @@ export function ExpandableCard({
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-cyan-400"
+              className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-cyan-400"
             >
               {title}
             </button>

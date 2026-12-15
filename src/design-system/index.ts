@@ -1,7 +1,7 @@
 export { AmbientBackground } from './composites/AmbientBackground';
 export { Button } from './primitives/Button';
 export { ChatBubble } from './composites/ChatBubble';
-export { ChatInputBar, ChatInputContainer } from './composites/ChatInput';
+export { ChatInputBar } from './composites/ChatInput';
 export { ChatMarkdown } from './composites/ChatMarkdown';
 export { ChatPanel, type ChatMessage } from './composites/ChatPanel';
 export { Chip } from './primitives/Chip';
@@ -16,7 +16,8 @@ export { Subtitle } from './composites/Subtitle';
 export { Text } from './primitives/Text';
 export { TimelineCard } from './composites/TimelineCard';
 export {
-  contactCardClasses,
+  glowFrameClasses,
+  glowFrameInnerClasses,
   footerClasses,
   gridMetricsClasses,
   gridProjectsClasses,

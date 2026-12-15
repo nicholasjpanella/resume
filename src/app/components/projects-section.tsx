@@ -16,8 +16,8 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ onAskAI }: ProjectsSectionProps) {
   return (
-    <section className={sectionSpacingClasses()}>
-      <SectionHeader icon={Layers} title={SITE_COPY.sections.projects} className="mb-6" />
+    <section id="work" className={sectionSpacingClasses()}>
+      <SectionHeader icon={Layers} title={SITE_COPY.sections.projects} />
       <div className={gridProjectsClasses()}>
         {PROJECTS.map((project, index) => (
           <ExpandableCard
@@ -31,7 +31,6 @@ export function ProjectsSection({ onAskAI }: ProjectsSectionProps) {
             onAskAI={() => {
               trackEvent('project_ask_ai');
               onAskAI(`Tell me about the ${project.title}`);
-              document.getElementById('assistant')?.scrollIntoView({ behavior: 'smooth' });
             }}
           />
         ))}
